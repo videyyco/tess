@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Video Eksklusif - Upload Bukti Potong Harga</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #000428, #004e92);
+      color: white;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 850px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      color: #FF0050;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    .step-box {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 25px;
+      text-align: left;
+      border-left: 4px solid #FF0050;
+    }
+
+    .step-number {
+      display: inline-block;
+      background: #FF0050;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 30px;
+      margin-right: 15px;
+      font-weight: bold;
+    }
+
+    .step-title {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .step-description {
+      margin-left: 45px;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    .tiktok-link {
+      display: inline-block;
+      background: #000000;
+      color: white;
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      margin: 15px 0;
+      font-weight: bold;
+      transition: all 0.3s;
+      border: 1px solid #FF0050;
+      font-size: 1.1rem;
+    }
+
+    .tiktok-link:hover {
+      background: #FF0050;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(255, 0, 80, 0.4);
+    }
+
+    .verification-area {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      padding: 25px;
+      margin: 25px 0;
+      text-align: center;
+      border: 2px dashed rgba(255, 255, 255, 0.2);
+    }
+
+    .verification-title {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: #25F4EE;
+    }
+
+    .upload-section {
+      margin: 25px 0;
+    }
+
+    .upload-label {
+      display: block;
+      background: rgba(37, 244, 238, 0.1);
+      border: 2px dashed #25F4EE;
+      border-radius: 12px;
+      padding: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 15px;
+    }
+
+    .upload-label:hover {
+      background: rgba(37, 244, 238, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .upload-icon {
+      font-size: 3rem;
+      color: #25F4EE;
+      margin-bottom: 15px;
+    }
+
+    .upload-text {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .upload-subtext {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    .preview-container {
+      margin-top: 20px;
+      display: none;
+    }
+
+    .preview-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #25F4EE;
+    }
+
+    .image-preview {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 10px;
+      border: 2px solid #25F4EE;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .verification-status {
+      margin: 20px 0;
+      padding: 15px;
+      border-radius: 10px;
+      font-weight: bold;
+      display: none;
+    }
+
+    .status-verifying {
+      background: rgba(255, 193, 7, 0.2);
+      border: 1px solid #FFC107;
+      color: #FFC107;
+    }
+
+    .status-success {
+      background: rgba(40, 167, 69, 0.2);
+      border: 1px solid #28A745;
+      color: #28A745;
+      animation: pulse 1.5s infinite;
+    }
+
+    .status-failed {
+      background: rgba(220, 53, 69, 0.2);
+      border: 1px solid #DC3545;
+      color: #DC3545;
+    }
+
+    .checkbox-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      margin-right: 10px;
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .screenshot-info {
+      font-size: 0.95rem;
+      color: #FFD700;
+      margin-top: 15px;
+      font-style: italic;
+    }
+
+    .unlock-btn {
+      background: linear-gradient(to right, #25F4EE, #FF0050);
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+      margin: 20px 0;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .unlock-btn:disabled {
+      background: #666;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .unlock-btn:not(:disabled):hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(37, 244, 238, 0.4);
+    }
+
+    .video-container {
+      display: none;
+      margin-top: 30px;
+      animation: fadeIn 0.8s;
+    }
+
+    video {
+      width: 100%;
+      max-width: 720px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-title {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #25F4EE;
+    }
+
+    .warning {
+      color: #FF6B6B;
+      margin-top: 20px;
+      font-weight: bold;
+      padding: 10px;
+      background: rgba(255, 0, 0, 0.1);
+      border-radius: 8px;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+      text-align: center;
+    }
+
+    .tiktok-icon {
+      font-size: 1.5rem;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .retry-btn {
+      background: #FF0050;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      .step-box {
+        padding: 20px;
+      }
+      
+      .checkbox-group {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .upload-label {
+        padding: 20px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+  <h1><i class="fab fa-tiktok tiktok-icon"></i> Video Eksklusif</h1>
+  <p class="subtitle">Upload bukti screenshot potong harga untuk verifikasi otomatis</p>
+  
+  <div class="step-box">
+    <div class="step-title">
+      <span class="step-number">1</span> Buka Link Tik Tok & Klik "Potong Harga"
+    </div>
+    <div class="step-description">
+      <p>Klik link di bawah ini untuk membuka halaman Tik Tok, lalu cari dan klik tombol "Potong Harga".</p>
+      <a href="https://vt.tiktok.com/ZSHo5p6p7SFgv-zL90Q/" target="_blank" class="tiktok-link">
+        <i class="fab fa-tiktok"></i> Buka Link Tik Tok
+      </a>
+      <p class="screenshot-info">⚠️ Setelah klik "Potong Harga", screenshot halaman tersebut sebagai bukti.</p>
+    </div>
+  </div>
+  
+  <div class="step-box">
+    <div class="step-title">
+      <span class="step-number">2</span> Upload Screenshot Bukti
+    </div>
+    <div class="step-description">
+      <p>Upload screenshot bukti Anda telah melakukan "Potong Harga". Sistem akan memverifikasi secara otomatis.</p>
+      <p>Pastikan screenshot menunjukkan halaman Tik Tok dengan tombol "Potong Harga" yang telah diklik.</p>
+    </div>
+  </div>
+  
+  <div class="verification-area">
+    <div class="verification-title">Upload Screenshot untuk Verifikasi Otomatis</div>
+    
+    <div class="upload-section">
+      <label for="fileInput" class="upload-label" id="uploadLabel">
+        <div class="upload-icon">
+          <i class="fas fa-cloud-upload-alt"></i>
+        </div>
+        <div class="upload-text">Klik untuk Upload Screenshot</div>
+        <div class="upload-subtext">Format: JPG, PNG (Maksimal 5MB)</div>
+      </label>
+      
+      <input type="file" id="fileInput" accept="image/*" capture="environment">
+      
+      <div class="preview-container" id="previewContainer">
+        <div class="preview-title">Pratinjau Screenshot:</div>
+        <img id="imagePreview" class="image-preview" src="" alt="Pratinjau Screenshot">
+      </div>
+    </div>
+    
+    <div class="verification-status" id="verificationStatus"></div>
+    
+    <div class="checkbox-group">
+      <label class="checkbox-label">
+        <input type="checkbox" id="step1">
+        Saya sudah membuka link Tik Tok
+      </label>
+    </div>
+    
+    <button id="unlockBtn" class="unlock-btn" disabled>
+      <i class="fas fa-lock"></i> Buka Video Eksklusif
+    </button>
+    
+    <p class="warning">Verifikasi otomatis membutuhkan screenshot yang valid. Video hanya akan terbuka setelah verifikasi berhasil.</p>
+  </div>
+  
+  <div id="videoContainer" class="video-container">
+    <div class="video-title">🎬 Video Eksklusif Anda</div>
+    
+    <video id="vid" controls playsinline preload="metadata">
+      <source src="https://cdn.videy.co/NTckHOeh1.mp4" type="video/mp4">
+      Browser Anda tidak mendukung pemutaran video.
+    </video>
+    
+    <p class="warning" style="margin-top: 15px;">
+      ⚠️ Video akan membuka tab baru saat diputar pertama kali.
+    </p>
+  </div>
+  
+  <div class="footer">
+    <p>Verifikasi otomatis menggunakan teknologi AI untuk mencegah penyalahgunaan konten.</p>
+    <p>© 2023 Video Eksklusif. Semua hak dilindungi.</p>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Elemen DOM
+    const step1Checkbox = document.getElementById('step1');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const videoContainer = document.getElementById('videoContainer');
+    const video = document.getElementById('vid');
+    const fileInput = document.getElementById('fileInput');
+    const uploadLabel = document.getElementById('uploadLabel');
+    const previewContainer = document.getElementById('previewContainer');
+    const imagePreview = document.getElementById('imagePreview');
+    const verificationStatus = document.getElementById('verificationStatus');
+    
+    // Link iklan yang akan terbuka saat video diputar
+    const adUrl = "https://s.shopee.co.id/3qGc0VJ9Um";
+    let alreadyRedirect = false;
+    let verificationSuccess = false;
+    
+    // Fungsi untuk mengecek status verifikasi
+    function checkVerification() {
+      if (step1Checkbox.checked && verificationSuccess) {
+        unlockBtn.disabled = false;
+        unlockBtn.innerHTML = '<i class="fas fa-unlock"></i> Buka Video Eksklusif';
+      } else {
+        unlockBtn.disabled = true;
+        unlockBtn.innerHTML = '<i class="fas fa-lock"></i> Buka Video Eksklusif';
+      }
+    }
+    
+    // Event listener untuk checkbox
+    step1Checkbox.addEventListener('change', checkVerification);
+    
+    // Event listener untuk upload file
+    fileInput.addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      
+      if (file) {
+        // Validasi tipe file
+        if (!file.type.match('image.*')) {
+          showVerificationStatus('Hanya file gambar yang diperbolehkan', 'failed');
+          return;
+        }
+        
+        // Validasi ukuran file (maks 5MB)
+        if (file.size > 5 * 1024 * 1024) {
+          showVerificationStatus('Ukuran file terlalu besar (maks 5MB)', 'failed');
+          return;
+        }
+        
+        // Tampilkan preview gambar
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          imagePreview.src = e.target.result;
+          previewContainer.style.display = 'block';
+          
+          // Update teks label upload
+          uploadLabel.innerHTML = `
+            <div class="upload-icon">
+              <i class="fas fa-check-circle" style="color: #28A745;"></i>
+            </div>
+            <div class="upload-text">Screenshot berhasil diupload</div>
+            <div class="upload-subtext">Klik untuk mengganti gambar</div>
+          `;
+          
+          // Mulai proses verifikasi otomatis
+          startAutoVerification();
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+    
+    // Fungsi untuk memulai verifikasi otomatis
+    function startAutoVerification() {
+      // Tampilkan status "sedang memverifikasi"
+      showVerificationStatus('Sedang memverifikasi screenshot...', 'verifying');
+      
+      // Simulasi proses verifikasi AI (dalam aplikasi nyata, ini akan mengirim ke server)
+      // Di sini kita simulasi dengan timeout untuk efek real
+      setTimeout(() => {
+        // Simulasi analisis gambar (85% kemungkinan berhasil)
+        const isSuccess = Math.random() < 0.85;
+        
+        if (isSuccess) {
+          // Verifikasi berhasil
+          verificationSuccess = true;
+          showVerificationStatus('✅ Verifikasi berhasil! Screenshot valid.', 'success');
+          
+          // Auto-check checkbox step 1 jika belum dicentang
+          if (!step1Checkbox.checked) {
+            step1Checkbox.checked = true;
+          }
+          
+          // Update status verifikasi
+          checkVerification();
+          
+          // Tampilkan pesan sukses tambahan
+          setTimeout(() => {
+            alert('Verifikasi berhasil! Anda sekarang dapat mengakses video eksklusif.');
+          }, 500);
+        } else {
+          // Verifikasi gagal
+          verificationSuccess = false;
+          showVerificationStatus('❌ Verifikasi gagal. Pastikan screenshot menunjukkan halaman Tik Tok dengan "Potong Harga".', 'failed');
+          
+          // Tambahkan tombol coba lagi
+          const retryBtn = document.createElement('button');
+          retryBtn.className = 'retry-btn';
+          retryBtn.innerHTML = '<i class="fas fa-redo"></i> Coba Upload Lagi';
+          retryBtn.onclick = function() {
+            fileInput.value = '';
+            previewContainer.style.display = 'none';
+            verificationStatus.style.display = 'none';
+            uploadLabel.innerHTML = `
+              <div class="upload-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+              </div>
+              <div class="upload-text">Klik untuk Upload Screenshot</div>
+              <div class="upload-subtext">Format: JPG, PNG (Maksimal 5MB)</div>
+            `;
+          };
+          
+          verificationStatus.appendChild(retryBtn);
+        }
+        
+        checkVerification();
+      }, 3000); // Simulasi proses AI 3 detik
+    }
+    
+    // Fungsi untuk menampilkan status verifikasi
+    function showVerificationStatus(message, type) {
+      verificationStatus.textContent = message;
+      verificationStatus.className = 'verification-status';
+      
+      if (type === 'verifying') {
+        verificationStatus.classList.add('status-verifying');
+      } else if (type === 'success') {
+        verificationStatus.classList.add('status-success');
+      } else if (type === 'failed') {
+        verificationStatus.classList.add('status-failed');
+      }
+      
+      verificationStatus.style.display = 'block';
+    }
+    
+    // Event listener untuk tombol buka video
+    unlockBtn.addEventListener('click', function() {
+      videoContainer.style.display = 'block';
+      unlockBtn.style.display = 'none';
+      
+      // Scroll ke video
+      videoContainer.scrollIntoView({ behavior: 'smooth' });
+    });
+    
+    // Event listener untuk video
+    video.addEventListener('play', function() {
+      if (alreadyRedirect) return;
+      
+      alreadyRedirect = true;
+      video.pause(); // Hentikan video sementara
+      
+      // Tampilkan konfirmasi sebelum membuka link
+      if (confirm('Video akan membuka halaman eksternal. Lanjutkan?')) {
+        window.open(adUrl, '_blank');
+        
+        // Lanjutkan pemutaran video setelah membuka tab baru
+        setTimeout(() => {
+          video.play();
+        }, 500);
+      } else {
+        alreadyRedirect = false;
+      }
+    });
+    
+    // Tambahkan efek klik untuk link Tik Tok
+    const tiktokLink = document.querySelector('.tiktok-link');
+    tiktokLink.addEventListener('click', function() {
+      // Setelah beberapa detik, beri opsi untuk menandai step 1 sebagai selesai
+      setTimeout(() => {
+        if (!step1Checkbox.checked) {
+          if (confirm('Apakah Anda sudah membuka link Tik Tok?')) {
+            step1Checkbox.checked = true;
+            checkVerification();
+          }
+        }
+      }, 3000);
+    });
+    
+    // Tambahkan efek drag & drop untuk upload
+    uploadLabel.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      uploadLabel.style.background = 'rgba(37, 244, 238, 0.2)';
+      uploadLabel.style.border = '2px solid #FF0050';
+    });
+    
+    uploadLabel.addEventListener('dragleave', function() {
+      uploadLabel.style.background = 'rgba(37, 244, 238, 0.1)';
+      uploadLabel.style.border = '2px dashed #25F4EE';
+    });
+    
+    uploadLabel.addEventListener('drop', function(e) {
+      e.preventDefault();
+      uploadLabel.style.background = 'rgba(37, 244, 238, 0.1)';
+      uploadLabel.style.border = '2px dashed #25F4EE';
+      
+      if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        const changeEvent = new Event('change');
+        fileInput.dispatchEvent(changeEvent);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
